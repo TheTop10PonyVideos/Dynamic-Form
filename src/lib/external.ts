@@ -307,7 +307,7 @@ async function from_other(url: URL, with_annotation: boolean) {
  * @returns A video metadata object if the fetch was successful
  */
 export async function fetch_metadata(url_str: string, with_annotation = false): Promise<FetchResult> {
-    if (!url_str.startsWith("https://"))
+    if (!/^https?:\/\//.test(url_str))
         url_str = "https://" + url_str
 
     const url = new URL(url_str)
